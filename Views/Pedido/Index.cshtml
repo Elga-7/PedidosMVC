@@ -1,0 +1,34 @@
+﻿@model List<PedidoViewModel>
+
+<h1>Lista de Pedidos</h1>
+
+@foreach (var item in Model)
+{
+    <div style="border:1px solid black; margin:10px; padding:10px;">
+        
+        <h3>Pedido @item.Pedido.Id</h3>
+        <p><strong>Cliente:</strong> @item.Pedido.Cliente</p>
+        <p><strong>Fecha:</strong> @item.Pedido.Fecha</p>
+
+        <h4>Detalles (MongoDB)</h4>
+
+        @if (item.Detalles != null && item.Detalles.Any())
+        {
+            <ul>
+                @foreach (var detalle in item.Detalles)
+                {
+                    <li>
+                        Producto: @detalle.Producto |
+                        Cantidad: @detalle.Cantidad |
+                        Precio: @detalle.Precio
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p>No hay detalles en MongoDB</p>
+        }
+
+    </div>
+}
